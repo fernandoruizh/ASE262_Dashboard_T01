@@ -11,16 +11,55 @@
 
     <!-- Conexión con archivo CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='css/estilo.css') }}">
+
+    <style>
+        /* Estilo cristal translúcido armonizado con el fondo natural para los 3 roles */
+        .cristal-panel {
+            background: rgba(15, 20, 28, 0.52) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28) !important;
+            color: #ffffff;
+        }
+
+        .cristal-panel h1,
+        .cristal-panel h2,
+        .cristal-panel h3,
+        .cristal-panel p,
+        .cristal-panel span,
+        .cristal-panel th,
+        .cristal-panel td,
+        .cristal-panel strong,
+        .cristal-panel small {
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+        }
+
+        .cristal-panel .pill-info {
+            background: rgba(0, 0, 0, 0.35) !important;
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        }
+    </style>
 </head>
 
-<body>
+<body style="
+    background-color: #111827;
+    background-image: url('{{ url_for('static', filename='img/fondo3.webp') }}');
+    background-size: 100% 100%;
+    background-position: center center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    image-rendering: high-quality;
+    image-rendering: -webkit-optimize-contrast;
+    min-height: 100vh;
+">
 
     {% if not usuario %}
     <!-- ======================================================= -->
-    <!-- PANTALLA DE INICIO CON ESCUDO SOLO + LETRA BLANCA       -->
+    <!-- PANTALLA DE INICIO TRANSPARENTE SIN FONDO AZUL          -->
     <!-- ======================================================= -->
     <div style="min-height: 90vh; display: flex; justify-content: center; align-items: center; padding: 20px;">
-        <div class="tarjeta-kpi" style="max-width: 450px; width: 100%; text-align: center; padding: 36px 30px;">
+        <div class="tarjeta-kpi" style="max-width: 450px; width: 100%; text-align: center; padding: 36px 30px; background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);">
 
             <!-- ESCUDO SOLO + TEXTO VALLE GRANDE BLANCO -->
             <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px;">
@@ -28,54 +67,50 @@
                     <img src="{{ url_for('static', filename='img/logo.gif') }}" alt="Escudo Valle Grande"
                          style="height: 76px; width: auto; max-width: none; display: block;">
                 </div>
-                <span style="color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; letter-spacing: 2px; font-weight: 500; text-transform: uppercase;">
+                <span style="color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; letter-spacing: 2px; font-weight: 500; text-transform: uppercase; text-shadow: 0 2px 6px rgba(0,0,0,0.6);">
                     VALLE GRANDE
                 </span>
             </div>
 
-            <div class="badge-live" style="justify-content: center; margin-bottom: 14px;">
-                <span class="punto-verde"></span> Control de Acceso • PROSIP
-            </div>
-
-            <h2 style="font-size: 1.6rem; margin-bottom: 8px;">Portal de Vacaciones</h2>
-            <p style="margin-bottom: 22px; opacity: 0.8; font-size: 0.92rem;">Ingresa tu correo @vallegrande.edu.pe y tu N.° de DNI</p>
+            <h2 style="font-size: 1.6rem; margin-bottom: 8px; color: #ffffff; text-shadow: 0 2px 6px rgba(0,0,0,0.6);">Portal de Vacaciones</h2>
+            <p style="margin-bottom: 22px; color: #FBBF24; font-weight: 600; font-size: 0.92rem; text-shadow: 0 1px 4px rgba(0,0,0,0.75);">Ingresa tu correo @vallegrande.edu.pe y tu N.° de DNI</p>
 
             <form action="{{ url_for('login') }}" method="POST">
                 <input type="email" name="correo" placeholder="nombre@vallegrande.edu.pe"
                     pattern=".+@vallegrande\.edu\.pe"
                     title="Solo se permiten correos institucionales @vallegrande.edu.pe"
                     required
-                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: #fff; margin-bottom: 14px; box-sizing: border-box;">
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.45); background: rgba(0, 0, 0, 0.32); color: #fff; margin-bottom: 14px; box-sizing: border-box;">
 
                 <input type="password" name="clave" placeholder="Contraseña (N.° de DNI)" required
-                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.25); color: #fff; margin-bottom: 14px; box-sizing: border-box;">
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.45); background: rgba(0, 0, 0, 0.32); color: #fff; margin-bottom: 14px; box-sizing: border-box;">
 
                 <select name="rol_elegido" required
-                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: #1e293b; color: #fff; margin-bottom: 18px; box-sizing: border-box; font-size: 0.95rem;">
-                    <option value="COLABORADOR">👤 Colaborador</option>
-                    <option value="JEFE">👔 Jefe</option>
-                    <option value="ADMINISTRADOR">🛡️ Administrador</option>
+                    style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.45); background: rgba(0, 0, 0, 0.42); color: #fff; margin-bottom: 18px; box-sizing: border-box; font-size: 0.95rem;">
+                    <option value="COLABORADOR" style="background: #222; color: #fff;">👤 Colaborador</option>
+                    <option value="JEFE" style="background: #222; color: #fff;">👔 Jefe</option>
+                    <option value="ADMINISTRADOR" style="background: #222; color: #fff;">🛡️ Administrador</option>
                 </select>
 
                 <button type="submit"
-                    style="width: 100%; padding: 12px; border-radius: 10px; border: none; background: #10B981; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer;">
+                    style="width: 100%; padding: 12px; border-radius: 10px; border: none; background: #10B981; color: #fff; font-weight: bold; font-size: 1rem; cursor: pointer; box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);">
                     Ingresar al Dashboard
                 </button>
             </form>
 
             {% if error %}
-            <p style="color: #EF4444; margin-top: 14px; font-size: 0.9rem; font-weight: bold;">{{ error }}</p>
+            <p style="color: #EF4444; background: rgba(0,0,0,0.55); padding: 6px 10px; border-radius: 8px; margin-top: 14px; font-size: 0.9rem; font-weight: bold;">{{ error }}</p>
             {% endif %}
         </div>
     </div>
 
     {% else %}
     <!-- ======================================================= -->
-    <!-- DASHBOARD PRINCIPAL CON LOGO EN BLANCO EN TODO EL PANEL -->
+    <!-- DASHBOARD PRINCIPAL TRANSPARENTE PARA LOS 3 ROLES       -->
     <!-- ======================================================= -->
 
     <!-- BARRA SUPERIOR DE SESIÓN -->
-    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 24px; margin-bottom: 16px; background: rgba(255,255,255,0.05); border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+    <div class="cristal-panel" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 10px 24px; margin-bottom: 16px; border-radius: 12px;">
         <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
             <div style="display: inline-flex; align-items: center; gap: 8px;">
                 <div style="width: 16px; height: 36px; overflow: hidden; flex-shrink: 0;">
@@ -87,15 +122,15 @@
             <span>|</span>
             <span>👤 <strong>{{ usuario }}</strong></span>
             <span>|</span>
-            <span>Rol: <strong style="color: #10B981;">{{ rol }}</strong></span>
+            <span>Rol: <strong style="color: #34D399;">{{ rol }}</strong></span>
         </div>
-        <a href="{{ url_for('logout') }}" style="background: #EF4444; color: #fff; padding: 6px 14px; border-radius: 8px; text-decoration: none; font-size: 0.9rem; font-weight: bold;">
-            Cambiar rol / Salir
+        <a href="{{ url_for('logout') }}" style="background: #EF4444; color: #fff; padding: 6px 14px; border-radius: 8px; text-decoration: none; font-size: 0.9rem; font-weight: bold; box-shadow: 0 2px 8px rgba(0,0,0,0.35);">
+            Salir
         </a>
     </div>
 
     <!-- 1. ENCABEZADO DEL DASHBOARD -->
-    <header class="encabezado">
+    <header class="encabezado cristal-panel">
         <div class="encabezado-izq">
             <div style="display: inline-flex; align-items: center; gap: 12px; margin-bottom: 12px;">
                 <div style="width: 27px; height: 62px; overflow: hidden; flex-shrink: 0;">
@@ -104,24 +139,26 @@
                 </div>
                 <span style="color: #ffffff; font-family: Georgia, 'Times New Roman', serif; font-size: 1.55rem; letter-spacing: 2px;">VALLE GRANDE</span>
             </div>
-            <div class="badge-live">
-                <span class="punto-verde"></span> Automatización Activa • Google Sheets Sync
-            </div>
             <h1>
                 {% if rol == "COLABORADOR" %}
                     Mis Solicitudes de Vacaciones
+                {% elif rol == "JEFE" %}
+                    Panel de Aprobación de Vacaciones
                 {% else %}
                     Dashboard Analítico de Vacaciones
                 {% endif %}
             </h1>
-            <p>
+            <p style="color: #f3f4f6;">
                 {% if rol == "COLABORADOR" %}
                     Consulta el estado de tus solicitudes registradas (Aceptado, Pendiente o Denegado)
+                {% elif rol == "JEFE" %}
+                    Gestiona y aprueba o deniega las solicitudes de vacaciones del personal
                 {% else %}
-                    Monitoreo inteligente y procesamiento automático de solicitudes del personal
+                    Monitoreo inteligente y supervisión general de solicitudes del personal
                 {% endif %}
             </p>
         </div>
+
         <div class="encabezado-der">
             <div class="pill-info">Umbral Alerta: <strong>≥ 10 días</strong></div>
             <div class="pill-info">Vista Actual: <strong>{{ rol }}</strong></div>
@@ -131,46 +168,46 @@
     <!-- 2. TARJETAS DE INDICADORES KPI -->
     <section class="contenedor-kpis">
 
-        <div class="tarjeta-kpi">
+        <div class="tarjeta-kpi cristal-panel">
             <div class="kpi-top">
                 <h3>{% if rol == "COLABORADOR" %}Mis Solicitudes{% else %}Total de Solicitudes{% endif %}</h3>
                 <span class="kpi-icono icono-amarillo">📋</span>
             </div>
             <h2>{{ total_solicitudes }}</h2>
             <div class="kpi-footer">
-                <p>Registros capturados en tiempo real</p>
+                <p style="color: #FBBF24;">Registros capturados en tiempo real</p>
                 <div class="barra-progreso"><div class="progreso-fill fill-amarillo" style="width: 100%;"></div></div>
             </div>
         </div>
 
-        <div class="tarjeta-kpi">
+        <div class="tarjeta-kpi cristal-panel">
             <div class="kpi-top">
                 <h3>Solicitudes Aceptadas</h3>
                 <span class="kpi-icono icono-verde">✅</span>
             </div>
-            <h2>{{ total_aprobadas }}</h2>
+            <h2 id="kpi-aceptadas">{{ total_aprobadas }}</h2>
             <div class="kpi-footer">
-                <p>Aprobadas por administración</p>
+                <p style="color: #34D399;">Aprobadas por jefatura</p>
                 <div class="barra-progreso"><div class="progreso-fill fill-verde" style="width: 100%;"></div></div>
             </div>
         </div>
 
-        <div class="tarjeta-kpi">
+        <div class="tarjeta-kpi cristal-panel">
             <div class="kpi-top">
                 <h3>Vacaciones Prolongadas</h3>
                 <span class="kpi-icono icono-azul">⏳</span>
             </div>
             <h2>{{ total_prolongadas }}</h2>
             <div class="kpi-footer">
-                <p>Requieren revisión (10 o más días)</p>
+                <p style="color: #60A5FA;">Requieren revisión (10 o más días)</p>
                 <div class="barra-progreso"><div class="progreso-fill fill-azul" style="width: 25%;"></div></div>
             </div>
         </div>
 
     </section>
 
-    <!-- TABLA DE DATOS DE SOLICITUDES -->
-    <section style="margin: 24px 0; background: rgba(255,255,255,0.04); padding: 24px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);">
+    <!-- TABLA DE DATOS DE SOLICITUDES CON FILTROS, DÍAS TOTALES Y PAGINACIÓN -->
+    <section class="cristal-panel" style="margin: 24px 0; padding: 24px; border-radius: 16px;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <h3 style="margin: 0;">
                 {% if rol == "COLABORADOR" %}Detalle de Mis Solicitudes{% else %}Listado General de Solicitudes{% endif %}
@@ -184,41 +221,101 @@
             </div>
         </div>
 
+        <!-- BARRA DE BÚSQUEDA Y FILTROS -->
+        {% if rol in ["ADMINISTRADOR", "JEFE"] %}
+        <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
+            <input type="text" id="buscadorNombre" placeholder="🔍 Buscar solicitante..."
+                style="flex: 1; min-width: 200px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0, 0, 0, 0.35); color: #fff;">
+
+            <select id="filtroArea"
+                style="padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0, 0, 0, 0.42); color: #fff;">
+                <option value="" style="background: #222; color: #fff;">Todas las Áreas</option>
+                <option value="Administración" style="background: #222; color: #fff;">Administración</option>
+                <option value="Mantenimiento" style="background: #222; color: #fff;">Mantenimiento</option>
+                <option value="Unidad Académica" style="background: #222; color: #fff;">Unidad Académica</option>
+                <option value="Dirección Ejecutivo" style="background: #222; color: #fff;">Dirección Ejecutivo</option>
+                <option value="Área de Bienestar del Estudiante" style="background: #222; color: #fff;">Área de Bienestar del Estudiante</option>
+                <option value="Carrera de Análisis de Sistemas Empresariales" style="background: #222; color: #fff;">Carrera de Análisis de Sistemas E.</option>
+            </select>
+
+            <select id="filtroEstado"
+                style="padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0, 0, 0, 0.42); color: #fff;">
+                <option value="" style="background: #222; color: #fff;">Todos los Estados</option>
+                <option value="ACEPTADO" style="background: #222; color: #fff;">✅ ACEPTADO</option>
+                <option value="PENDIENTE" style="background: #222; color: #fff;">⏳ PENDIENTE</option>
+                <option value="DENEGADO" style="background: #222; color: #fff;">❌ DENEGADO</option>
+            </select>
+        </div>
+        {% endif %}
+
         <div style="overflow-x: auto;">
-            <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <table id="tablaSolicitudes" style="width: 100%; border-collapse: collapse; text-align: left;">
                 <thead>
-                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.15);">
+                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.22);">
                         <th style="padding: 12px;">Solicitante</th>
                         <th style="padding: 12px;">Área</th>
                         <th style="padding: 12px;">1ra Alternativa</th>
+                        <th style="padding: 12px;">Días Totales</th>
                         <th style="padding: 12px;">Estado</th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for s in mis_solicitudes %}
-                    <tr style="border-bottom: 1px solid rgba(255,255,255,0.07);">
-                        <td style="padding: 12px;">{{ s['NOMBRES'] }} {{ s['APELLIDO PATERNO'] }}</td>
+                    {% set est = (s['ESTADO'] or 'PENDIENTE')|upper %}
+                    <tr data-nombre="{{ s['_nombre_completo'] | lower }}" data-area="{{ s['Área'] }}" data-estado="{{ est }}"
+                        style="border-bottom: 1px solid rgba(255,255,255,0.12);">
+                        <td style="padding: 12px;">{{ s['_nombre_completo'] }}</td>
                         <td style="padding: 12px;">{{ s['Área'] }}</td>
                         <td style="padding: 12px;">{{ s['Fecha inicio - 1ra Alternativa'] }} al {{ s['Fecha final - 1ra Alternativa'] }}</td>
+                        <td style="padding: 12px;">
+                            {% if s['_es_prolongada'] %}
+                                <span style="background: rgba(245, 158, 11, 0.25); color: #FBBF24; border: 1px solid #F59E0B; padding: 3px 8px; border-radius: 6px; font-weight: bold; font-size: 0.85rem;">
+                                    {{ s['_dias_totales'] }} días ⚠️
+                                </span>
+                            {% else %}
+                                <span>{{ s['_dias_totales'] }} días</span>
+                            {% endif %}
+                        </td>
                         <td style="padding: 12px; font-weight: bold;">
-                            {% set est = (s['ESTADO'] or 'PENDIENTE')|upper %}
-                            <span style="color: {% if est == 'ACEPTADO' %}#10B981{% elif est == 'DENEGADO' %}#EF4444{% else %}#F59E0B{% endif %};">
-                                {{ est }}
-                            </span>
+                            {% if rol == "JEFE" %}
+                                <!-- SOLO EL JEFE PUEDE CAMBIAR EL ESTADO (SIN RECARGAR LA PÁGINA) -->
+                                <form action="{{ url_for('cambiar_estado') }}" method="POST" style="margin: 0;">
+                                    <input type="hidden" name="id_solicitud" value="{{ s['_id_solicitud'] }}">
+                                    <input type="hidden" name="num_fila" value="{{ s['_num_fila_sheet'] }}">
+                                    <select name="nuevo_estado" onchange="actualizarEstadoSinRecargar(this)"
+                                        style="padding: 6px 10px; border-radius: 8px; font-weight: bold; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); background: rgba(0, 0, 0, 0.45);
+                                        color: {% if est == 'ACEPTADO' %}#34D399{% elif est == 'DENEGADO' %}#F87171{% else %}#FBBF24{% endif %};">
+                                        <option value="PENDIENTE" {% if est == 'PENDIENTE' %}selected{% endif %} style="background: #222; color: #FBBF24;">⏳ PENDIENTE</option>
+                                        <option value="ACEPTADO" {% if est == 'ACEPTADO' %}selected{% endif %} style="background: #222; color: #34D399;">✅ ACEPTADO</option>
+                                        <option value="DENEGADO" {% if est == 'DENEGADO' %}selected{% endif %} style="background: #222; color: #F87171;">❌ DENEGADO</option>
+                                    </select>
+                                </form>
+                            {% else %}
+                                <!-- ADMINISTRADOR Y COLABORADOR SOLO VISUALIZAN -->
+                                <span style="color: {% if est == 'ACEPTADO' %}#34D399{% elif est == 'DENEGADO' %}#F87171{% else %}#FBBF24{% endif %};">
+                                    {{ est }}
+                                </span>
+                            {% endif %}
                         </td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" style="padding: 16px; text-align: center; opacity: 0.7;">No se encontraron solicitudes registradas para este usuario.</td>
+                        <td colspan="5" style="padding: 16px; text-align: center; opacity: 0.85;">No se encontraron solicitudes registradas para este usuario.</td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
+
+        <!-- CONTROLES DE PAGINACIÓN -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 10px;">
+            <span id="infoPaginacion" style="font-size: 0.88rem; opacity: 0.9;"></span>
+            <div id="botonesPaginacion" style="display: flex; gap: 6px;"></div>
+        </div>
     </section>
 
     <!-- 3. FLUJO DE AUTOMATIZACIÓN VISUAL -->
-    <section class="flujo-automatizacion">
+    <section class="flujo-automatizacion cristal-panel">
         <div class="paso-flujo">
             <span class="paso-num">01</span>
             <div>
@@ -245,42 +342,42 @@
     </section>
 
     <!-- 4. TÍTULO DE LOS GRÁFICOS -->
-    <div class="titulo-seccion">
-        <h2>{% if rol == "COLABORADOR" %}Resumen Visual de Mis Solicitudes{% else %}Análisis General de Solicitudes{% endif %}</h2>
-        <p>Visualizaciones interactivas de la gestión de vacaciones • Valle Grande</p>
+    <div class="titulo-seccion cristal-panel" style="padding: 16px 24px; border-radius: 14px; margin-bottom: 18px;">
+        <h2 style="margin-top: 0;">{% if rol == "COLABORADOR" %}Resumen Visual de Mis Solicitudes{% else %}Análisis General de Solicitudes{% endif %}</h2>
+        <p style="margin-bottom: 0; color: #f3f4f6;">Visualizaciones interactivas de la gestión de vacaciones • Valle Grande</p>
     </div>
 
     <!-- 5. GRÁFICOS INTERACTIVOS -->
     <section class="contenedor-graficos">
 
         {% if rol in ["ADMINISTRADOR", "JEFE"] %}
-        <div class="tarjeta-grafico">
+        <div class="tarjeta-grafico cristal-panel">
             {{ grafico1 | safe }}
         </div>
         {% endif %}
 
-        <div class="tarjeta-grafico">
+        <div class="tarjeta-grafico cristal-panel">
             {{ grafico2 | safe }}
         </div>
 
         {% if rol in ["ADMINISTRADOR", "JEFE"] %}
-        <div class="tarjeta-grafico">
+        <div class="tarjeta-grafico cristal-panel">
             {{ grafico3 | safe }}
         </div>
         {% endif %}
 
-        <div class="tarjeta-grafico">
+        <div class="tarjeta-grafico cristal-panel">
             {{ grafico4 | safe }}
         </div>
 
-        <div class="tarjeta-grafico">
+        <div class="tarjeta-grafico cristal-panel">
             {{ grafico6 | safe }}
         </div>
 
     </section>
 
     <!-- 6. PIE DE PÁGINA CON LOGO -->
-    <footer class="pie-pagina" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+    <footer class="pie-pagina cristal-panel" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div style="display: inline-flex; align-items: center; gap: 10px;">
             <div style="width: 17px; height: 38px; overflow: hidden; flex-shrink: 0;">
                 <img src="{{ url_for('static', filename='img/logo.gif') }}" alt="Valle Grande"
@@ -292,7 +389,120 @@
         <p>Proyecto Integrador - Dashboard de Vacaciones</p>
     </footer>
 
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toastSync" style="position: fixed; bottom: 24px; right: 24px; background: rgba(6, 95, 70, 0.9); backdrop-filter: blur(8px); color: #ECFDF5; border: 1px solid #10B981; padding: 12px 20px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); opacity: 0; transform: translateY(20px); transition: all 0.3s ease; pointer-events: none; z-index: 9999; font-weight: 500;">
+        ✅ Sincronización exitosa con Google Sheets
+    </div>
+
     {% endif %}
+
+    <!-- SCRIPTS DE INTERACTIVIDAD: ESTADO, TOAST, FILTROS Y PAGINACIÓN -->
+    <script>
+    function mostrarToast() {
+        const toast = document.getElementById("toastSync");
+        if (!toast) return;
+        toast.style.opacity = "1";
+        toast.style.transform = "translateY(0)";
+        setTimeout(() => {
+            toast.style.opacity = "0";
+            toast.style.transform = "translateY(20px)";
+        }, 3000);
+    }
+
+    async function actualizarEstadoSinRecargar(selectEl) {
+        const form = selectEl.closest("form");
+        const fila = selectEl.closest("tr");
+        const estado = selectEl.value;
+        const formData = new FormData(form);
+
+        if (estado === "ACEPTADO") {
+            selectEl.style.color = "#34D399";
+        } else if (estado === "DENEGADO") {
+            selectEl.style.color = "#F87171";
+        } else {
+            selectEl.style.color = "#FBBF24";
+        }
+
+        if (fila) fila.dataset.estado = estado;
+
+        selectEl.disabled = true;
+        try {
+            const resp = await fetch(form.action, {
+                method: "POST",
+                body: formData
+            });
+            const data = await resp.json();
+            if (data.ok) {
+                const kpiAceptadas = document.getElementById("kpi-aceptadas");
+                if (kpiAceptadas) kpiAceptadas.textContent = data.aprobadas;
+                mostrarToast();
+            } else {
+                alert("Error real de Google Sheets: " + (data.error || "Desconocido"));
+            }
+        } catch (err) {
+            console.error("Error al guardar estado:", err);
+        } finally {
+            selectEl.disabled = false;
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const filasPorPagina = 6;
+        let paginaActual = 1;
+
+        const buscador = document.getElementById("buscadorNombre");
+        const filtroArea = document.getElementById("filtroArea");
+        const filtroEstado = document.getElementById("filtroEstado");
+        const todasLasFilas = Array.from(document.querySelectorAll("#tablaSolicitudes tbody tr[data-nombre]"));
+
+        if (!todasLasFilas.length) return;
+
+        function actualizarTabla() {
+            const texto = buscador ? buscador.value.toLowerCase() : "";
+            const area = filtroArea ? filtroArea.value : "";
+            const estado = filtroEstado ? filtroEstado.value : "";
+
+            const filtradas = todasLasFilas.filter(tr => {
+                const okNombre = tr.dataset.nombre.includes(texto);
+                const okArea = !area || tr.dataset.area === area;
+                const okEstado = !estado || tr.dataset.estado === estado;
+                return okNombre && okArea && okEstado;
+            });
+
+            const totalPaginas = Math.ceil(filtradas.length / filasPorPagina) || 1;
+            if (paginaActual > totalPaginas) paginaActual = 1;
+
+            const inicio = (paginaActual - 1) * filasPorPagina;
+            const fin = inicio + filasPorPagina;
+
+            todasLasFilas.forEach(tr => tr.style.display = "none");
+            filtradas.slice(inicio, fin).forEach(tr => tr.style.display = "");
+
+            const info = document.getElementById("infoPaginacion");
+            if (info) {
+                info.textContent = `Mostrando ${filtradas.length ? inicio + 1 : 0}-${Math.min(fin, filtradas.length)} de ${filtradas.length}`;
+            }
+
+            const contBotones = document.getElementById("botonesPaginacion");
+            if (contBotones) {
+                contBotones.innerHTML = "";
+                for (let i = 1; i <= totalPaginas; i++) {
+                    const btn = document.createElement("button");
+                    btn.textContent = i;
+                    btn.style.cssText = `padding: 5px 11px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); cursor: pointer; font-weight: bold; background: ${i === paginaActual ? "#10B981" : "rgba(0,0,0,0.35)"}; color: #fff;`;
+                    btn.onclick = () => { paginaActual = i; actualizarTabla(); };
+                    contBotones.appendChild(btn);
+                }
+            }
+        }
+
+        [buscador, filtroArea, filtroEstado].forEach(el => {
+            if (el) el.addEventListener("input", () => { paginaActual = 1; actualizarTabla(); });
+        });
+
+        actualizarTabla();
+    });
+    </script>
 
 </body>
 </html>
